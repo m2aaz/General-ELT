@@ -17,8 +17,7 @@ config = Config(
     server=r"DEVICE/TESTSERV",
     database="superstore_db",
     driver="ODBC Driver 17 for SQL Server",
-    filepath="raw_data/data.csv",
-    raw_db_name="raw_database",
+    filepath="raw_data/raw_superstore.csv",
+    raw_db_name="raw_superstore",
     etl_db_name="etl_batches"
-
 )
