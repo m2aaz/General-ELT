@@ -2,7 +2,7 @@
 import pandas as pd
 from config import config
 from logger import load_logger as logger
-from exception import LoadWriteOpError, FailedTableCreationError
+from exception import LoadWriteOpError, FailedTableCreationError, LoadAppendError
 from sqlalchemy import inspect
 
 class Load:
@@ -22,13 +22,14 @@ class Load:
             logger.info(f"{config.server}/{config.database}: Created New Table: {config.raw_table_name}")
         except Exception as error:
             logger.error(f"{config.server}/{config.database}: Failed to Create Table: {config.raw_table_name}")
-            raise FailedTableCreationError("Table Creation Failure")
+            raise FailedTableCreationError("Table Creation Failure") from error
 
     def append(self):
         try:
             self.data.to_sql(config.raw_table_name, self.engine, if_exists="append", index=False)
-        except:
-            pass
+        except Exception as error:
+            logger.error(f"{config.server}/{config.database}: Failed to Ingest Data {error}")
+            raise LoadAppendError("Invalid Data Ingestion") from error
 
     def write(self):
         if not self.table_exists():
@@ -37,3 +38,8 @@ class Load:
             self.append()
 
 
+def main():
+
+    pass
+
+main()

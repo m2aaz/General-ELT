@@ -40,6 +40,9 @@ class LoadWriteOpError(LoadingError):
 class FailedTableCreationError(LoadingError):
     pass
 
+class LoadAppendError(LoadingError):
+    pass
+
 
 class MissingDataframe(Exception):
     pass
