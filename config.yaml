@@ -1,0 +1,24 @@
+# config.yaml
+database:
+  server: ${DB_SERVER}
+  name: ${DB_NAME}
+  driver: "ODBC Driver 17 for SQL Server"
+  trusted_connection: true
+
+paths:
+  raw_data: "raw_data/raw_superstore.csv"
+  logs: "logs/"
+  output: "data/output/"
+
+tables:
+  raw_table: "raw_superstore"
+  metadata_table: "etl_metadata"
+  dim_customer: "DIM_Customer"
+  dim_product: "DIM_Product"
+  dim_date: "DIM_Date"
+  fact_orders: "FACT_Orders"
+
+pipeline:
+  batch_size: 1000
+  log_level: "INFO"
+  environment: ${ENVIRONMENT:development}
