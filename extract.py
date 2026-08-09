@@ -9,7 +9,7 @@ def existence_check(filepath, config):
         logger.info(f"{config.server}/{config.database}: Existence Check Passed. {filepath} Exists.")
     else:
         logger.error(f"{config.server}/{config.database}: File does not exist.")
-        raise MissingFileError
+        raise MissingFileError(f"File {filepath} Doesn't Exist.")
 
 def validate_type(filepath, config):
     name, extension = os.path.splitext(filepath)
@@ -17,7 +17,7 @@ def validate_type(filepath, config):
         logger.info(f"{config.server}/{config.database}: Type Check Passed. File Exists: {filepath}.")
     else:
         logger.error(f"{config.server}/{config.database}: Validation Failed, Invalid File Format: {extension}.")
-        raise InvalidFileFormatError
+        raise InvalidFileFormatError(f"Unsupported File Format: {extension}")
 
 def validate_data(df, filepath, config):
     if df.empty:
@@ -30,20 +30,21 @@ def validate_data(df, filepath, config):
                 missing_cols.append(col)
         if missing_cols:
             logger.error(f"{config.server}/{config.database}: Missing Columns: {missing_cols}")
-            raise MissingColumnError
+            raise MissingColumnError(f"Missing Columns: {missing_cols}")
         logger.info(f"{config.server}/{config.database}: No Missing Columns in {filepath}")
 
 READTYPE = {
-    ".csv": pd.read_csv,
-    ".xlsx": pd.read_excel,
-    ".json": pd.read_json,
-    ".parquet": pd.read_parquet
+    ".csv": (pd.read_csv, {"delimiter": ",", "encoding": "utf-8"}),
+    ".xlsx": (pd.read_excel, {"sheet_name": 0, "header": 0}),
+    ".json": (pd.read_json, {"orient": "records"}),
+    ".parquet": (pd.read_parquet, {})
 }
 
 def read_df(filepath, config):
     try:
         extension = os.path.splitext(filepath)[1].lower()
-        df = READTYPE[extension](filepath)
+        read_function, read_param = READTYPE[extension]
+        df = read_function(filepath, **read_param)
         logger.info(f"{config.server}/{config.database}: File [{filepath}] Read Successfully.")
         validate_data(df, filepath, config)
         return df

@@ -38,3 +38,26 @@
 2026-08-10 00:31:11 | ETL - Extract | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
 2026-08-10 00:31:11 | ETL - Extract | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
 2026-08-10 00:31:11 | ETL - Extract | INFO | TEST/TestDB: No Missing Columns in raw/raw_data.csv 
+2026-08-10 00:40:54 | ETL - Extract | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:40:54 | ETL - Extract | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:40:54 | ETL - Extract | ERROR | TEST/TestDB: Failed Data Extraction. 
+Traceback (most recent call last):
+  File "/Users/maazmasood/Documents/General-ELT/extract.py", line 47, in read_df
+    df = read_function(df, read_param)
+                       ^^
+UnboundLocalError: cannot access local variable 'df' where it is not associated with a value
+2026-08-10 00:41:10 | ETL - Extract | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:41:10 | ETL - Extract | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:41:10 | ETL - Extract | ERROR | TEST/TestDB: Failed Data Extraction. 
+Traceback (most recent call last):
+  File "/Users/maazmasood/Documents/General-ELT/extract.py", line 47, in read_df
+    df = read_function(filepath, read_param)
+TypeError: read_csv() takes 1 positional argument but 2 were given
+2026-08-10 00:41:21 | ETL - Extract | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:41:21 | ETL - Extract | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:41:21 | ETL - Extract | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
+2026-08-10 00:41:21 | ETL - Extract | INFO | TEST/TestDB: No Missing Columns in raw/raw_data.csv 
+2026-08-10 00:44:09 | ETL - Extract | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:44:09 | ETL - Extract | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:44:09 | ETL - Extract | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
+2026-08-10 00:44:09 | ETL - Extract | INFO | TEST/TestDB: No Missing Columns in raw/raw_data.csv 

@@ -1,10 +1,13 @@
 
 # Connection Exceptions
 
-class DatabaseConnectionError(Exception):
+class ConnectError(Exception):
     pass
 
-class DatabaseQueryError(Exception):
+class DatabaseConnectionError(ConnectError):
+    pass
+
+class DatabaseQueryError(ConnectError):
     pass
 
 # Extraction Exceptions
@@ -24,7 +27,7 @@ class InvalidFileFormatError(ExtractionError):
 class MissingColumnError(ExtractionError):
     pass
 
-###
+# - - - - - #
 
 class MissingDataframe(Exception):
     pass
