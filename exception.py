@@ -29,6 +29,18 @@ class MissingColumnError(ExtractionError):
 
 # - - - - - #
 
+# Loading Exceptions
+
+class LoadingError(Exception):
+    pass
+
+class LoadWriteOpError(LoadingError):
+    pass
+
+class FailedTableCreationError(LoadingError):
+    pass
+
+
 class MissingDataframe(Exception):
     pass
 
