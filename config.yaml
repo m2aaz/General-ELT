@@ -19,6 +19,4 @@ tables:
   fact_orders: "FACT_Orders"
 
 pipeline:
-  batch_size: 1000
   log_level: "INFO"
-  environment: ${ENVIRONMENT:development}
