@@ -1,12 +1,12 @@
 # config.yaml
 database:
-  server: ${DB_SERVER}
-  name: ${DB_NAME}
+  server: "TEST"
+  name: "TestDB"
   driver: "ODBC Driver 17 for SQL Server"
   trusted_connection: true
 
 paths:
-  raw_data: "raw_data/raw_superstore.csv"
+  raw_data: "raw/raw_data.csv"
   logs: "logs/"
   output: "data/output/"
 
@@ -17,6 +17,21 @@ tables:
   dim_product: "DIM_Product"
   dim_date: "DIM_Date"
   fact_orders: "FACT_Orders"
+
+supported_file_types: 
+  - .csv
+  - .xlsx
+  - .json
+  - .parquet
+
+expected_columns:
+  - Order ID
+  - Customer ID
+  - Product ID
+  - Sales
+  - Quantity
+  - Discount
+  - Profit
 
 pipeline:
   log_level: "INFO"

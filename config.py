@@ -17,6 +17,8 @@ class Config:
     log_level: str
     dim_tables: dict
     fact_table: str
+    supported_file_types : list
+    expected_columns : list
 
 config_data = load_config('config.yaml')
 
@@ -34,5 +36,7 @@ config = Config(
         'product': config_data['tables']['dim_product'],
         'date': config_data['tables']['dim_date']
     },
-    fact_table=config_data['tables']['fact_orders']
+    fact_table=config_data['tables']['fact_orders'],
+    supported_file_types=config_data['supported_file_types'],
+    expected_columns=config_data['expected_columns']
 )
