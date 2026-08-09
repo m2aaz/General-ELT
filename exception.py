@@ -21,6 +21,9 @@ class DataExtractionError(ExtractionError):
 class InvalidFileFormatError(ExtractionError):
     pass
 
+class MissingColumnError(ExtractionError):
+    pass
+
 ###
 
 class MissingDataframe(Exception):

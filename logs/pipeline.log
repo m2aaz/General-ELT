@@ -17,3 +17,24 @@
 2026-08-10 00:07:59 | ETL | INFO | TEST/TestDB: Existence Check Passed. Valid Extension. 
 2026-08-10 00:07:59 | ETL | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
 2026-08-10 00:07:59 | ETL | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
+2026-08-10 00:24:19 | ETL | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:24:19 | ETL | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:24:32 | ETL | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:24:32 | ETL | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:24:32 | ETL | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
+2026-08-10 00:25:32 | ETL | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:25:32 | ETL | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:25:32 | ETL | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
+2026-08-10 00:25:32 | ETL | INFO | TEST/TestDB: All Columns Present in raw/raw_data.csv 
+2026-08-10 00:25:49 | ETL | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:25:49 | ETL | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:25:49 | ETL | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
+2026-08-10 00:25:49 | ETL | INFO | TEST/TestDB: No Missing Columns in raw/raw_data.csv 
+2026-08-10 00:26:30 | ETL | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:26:30 | ETL | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:26:30 | ETL | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
+2026-08-10 00:26:30 | ETL | INFO | TEST/TestDB: No Missing Columns in raw/raw_data.csv 
+2026-08-10 00:31:11 | ETL - Extract | INFO | TEST/TestDB: Existence Check Passed. raw/raw_data.csv Exists. 
+2026-08-10 00:31:11 | ETL - Extract | INFO | TEST/TestDB: Type Check Passed. File Exists: raw/raw_data.csv. 
+2026-08-10 00:31:11 | ETL - Extract | INFO | TEST/TestDB: File [raw/raw_data.csv] Read Successfully. 
+2026-08-10 00:31:11 | ETL - Extract | INFO | TEST/TestDB: No Missing Columns in raw/raw_data.csv 

@@ -19,3 +19,6 @@ logging.basicConfig(
     ]
 )
 logger = logging.getLogger("ETL")
+extract_logger = logging.getLogger("ETL - Extract")
+load_logger = logging.getLogger("ETL - Load")
+transform_logger = logging.getLogger("ETL - Transform")
