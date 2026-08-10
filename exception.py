@@ -27,8 +27,6 @@ class InvalidFileFormatError(ExtractionError):
 class MissingColumnError(ExtractionError):
     pass
 
-# - - - - - #
-
 # Loading Exceptions
 
 class LoadingError(Exception):
@@ -43,6 +41,9 @@ class FailedTableCreationError(LoadingError):
 class LoadAppendError(LoadingError):
     pass
 
+
+
+# OLD ERRORS 
 
 class MissingDataframe(Exception):
     pass
